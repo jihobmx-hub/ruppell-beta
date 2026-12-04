@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#05070d">
-<script>(function(){var V="55";try{fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!/^[0-9]+$/.test(t))return;var m=/[?&]fresh=([^&#]*)/.exec(location.search);if(t&&t!==V&&!(m&&m[1]===t))location.replace(location.pathname+"?fresh="+t+location.hash);});}catch(e){}})();</script>
+<script>(function(){var V="56";try{fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!/^[0-9]+$/.test(t))return;var m=/[?&]fresh=([^&#]*)/.exec(location.search);if(t&&t!==V&&!(m&&m[1]===t))location.replace(location.pathname+"?fresh="+t+location.hash);});}catch(e){}})();</script>
 <title>RUPPELL 대문 베타</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -167,7 +167,7 @@ ul.ben span{color:var(--muted);font-size:.9rem}
 .loc{margin:0 0 20px;display:flex;flex-direction:column;gap:8px}
 .loc>b{color:var(--sky);font-size:.78rem;font-weight:700;letter-spacing:.08em}
 .loc .chips{display:flex;flex-wrap:wrap;gap:8px}
-.loc .chips a,.loc .chips span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;color:var(--white);font-size:.9rem;font-weight:700;text-decoration:none;background:var(--card)}
+.loc .chips>a,.loc .chips>span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;color:var(--white);font-size:.9rem;font-weight:700;text-decoration:none;background:var(--card)}
 .loc .chips i{font-style:normal;color:var(--sky);font-size:.78rem;font-weight:700}
 .loc .chips em{font-style:normal;color:var(--muted);font-size:.8rem}
 .loc .chips a:hover{border-color:var(--sky)}
@@ -180,9 +180,13 @@ ul.ben span{color:var(--muted);font-size:.9rem}
   .pc{display:none}
   .mo{display:inline}
   #off-free:not([hidden]),#off-race:not([hidden]){display:flex;flex-direction:column}
-  #off-free>.cls,#off-race>.cls{order:1}
-  #off-free>.loc,#off-race>.loc{order:2;margin:24px 0 0}
-  #off-free>.team{order:3}
+  .intro{margin-bottom:14px}
+  .loc{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;margin:0 0 16px}
+  .loc .chips{grid-column:1/-1;flex-wrap:nowrap;gap:6px}
+  .loc .chips a{padding:6px 11px;font-size:.84rem;gap:6px;white-space:nowrap}
+  .loc small{display:none}
+  .cls .hd{height:66px}
+  .loc .far{font-size:.78rem;font-weight:700;color:var(--sky);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
   .cls .c .en{display:none}
   .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .tabs button{padding:9px 7px}
@@ -414,7 +418,7 @@ legend{padding:0;margin-bottom:8px}
   <section class="s" style="padding-top:20px"><div class="in">
     <div id="off-free">
     <p class="intro"><span class="pc"><b>동계 종목에 비유하면 피겨스케이팅입니다.</b> 60초 동안 선수가 직접 구성한 동선 위에서 기술의 완성도를 겨룹니다. 창의력과 체력을 함께 기릅니다.</span><span class="mo">60초 동안 기술의 완성도를 겨룹니다. <b>동계 종목에 비유하면 피겨스케이팅입니다.</b></span></p>
-      <div class="loc"><b>훈련 장소</b><div class="chips"><a href="https://naver.me/5T0Wzndn" target="_blank" rel="noopener"><i>수원</i>여기산 X게임장<em>↗</em></a><a href="https://naver.me/GVV6gOXE" target="_blank" rel="noopener"><i>안산</i>호수공원 스케이트파크<em>↗</em></a></div><small>정확한 장소는 상담 때 안내합니다</small></div>
+      <div class="loc"><b>훈련 장소</b><a class="far mo" href="#online">멀다면 온라인 코칭</a><div class="chips"><a href="https://naver.me/5T0Wzndn" target="_blank" rel="noopener"><i>수원</i>여기산 X게임장<em>↗</em></a><a href="https://naver.me/GVV6gOXE" target="_blank" rel="noopener"><i>안산</i>호수공원<span class="pc">&nbsp;스케이트파크</span><em>↗</em></a></div><small>정확한 장소는 상담 때 안내합니다</small></div>
     <div class="cls">
       <div class="c">
         <div class="hd" style="background-image:url(bgs-beginner.jpg)"><img src="word2-beginner.png" alt=""></div>
@@ -504,7 +508,7 @@ legend{padding:0;margin-bottom:8px}
 
     <div id="off-race" hidden>
       <p class="intro"><span class="pc"><b>동계 종목에 비유하면 쇼트트랙입니다.</b> 여러 선수가 동시에 출발해 굴곡과 코너로 이루어진 트랙에서 순위를 겨룹니다. 순발력과 판단력을 함께 기릅니다.</span><span class="mo">여러 선수가 동시에 출발해 순위를 겨룹니다. <b>동계 종목에 비유하면 쇼트트랙입니다.</b></span></p>
-      <div class="loc"><b>훈련 장소</b><div class="chips"><a href="https://naver.me/FmGBwZen" target="_blank" rel="noopener"><i>서울</i>난지 BMX 레이싱장<em>↗</em></a></div><small>대회를 앞두면 대회 트랙에 맞춰 훈련합니다</small></div>
+      <div class="loc"><b>훈련 장소</b><a class="far mo" href="#online">멀다면 온라인 코칭</a><div class="chips"><a href="https://naver.me/FmGBwZen" target="_blank" rel="noopener"><i>서울</i>난지 BMX 레이싱장<em>↗</em></a></div><small>대회를 앞두면 대회 트랙에 맞춰 훈련합니다</small></div>
     <div class="cls">
       <div class="c">
         <div class="hd" style="background-image:url(bgs-beginner.jpg)"><img src="word2-beginner.png" alt=""></div>
