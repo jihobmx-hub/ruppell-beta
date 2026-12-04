@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#05070d">
-<script>(function(){var V="58";try{fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!/^[0-9]+$/.test(t))return;var m=/[?&]fresh=([^&#]*)/.exec(location.search);if(t&&t!==V&&!(m&&m[1]===t))location.replace(location.pathname+"?fresh="+t+location.hash);});}catch(e){}})();</script>
+<script>(function(){var V="59";try{fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!/^[0-9]+$/.test(t))return;var m=/[?&]fresh=([^&#]*)/.exec(location.search);if(t&&t!==V&&!(m&&m[1]===t))location.replace(location.pathname+"?fresh="+t+location.hash);});}catch(e){}})();</script>
 <title>RUPPELL 대문 베타</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -12,7 +12,7 @@
 /* 배치: 대문(첫 화면 → 문 두 개 → 왜 루펠 → 코치 → 이름) + 오프라인·온라인 화면. 휴대폰은 아래 고정 버튼 */
 :root{
   color-scheme:dark;
-  --ink:#05070d; --ink-2:#0a0f1c; --card:#0A1228; --line:#1c2a4a; --line-2:#2A4A8A;
+  --ink:#05070d; --ink-2:#0a0f1c; --band:#0a1022; --card:#0A1228; --line:#1c2a4a; --line-2:#2A4A8A;
   --sky:#A2CAFC; --ice:#D9EBFD; --blue:#1F4FFF; --white:#f4f8ff; --muted:#7f93b8; --go:#5fe3a1;
   --f:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
@@ -317,6 +317,22 @@ legend{padding:0;margin-bottom:8px}
 }
 #off-bal.cls{max-width:720px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ── 59판 디자인 손질: 칸 바탕 번갈기·여백·코치 칸·문·알약 ── */
+.hero{border-bottom:0}
+.hero::after{background:linear-gradient(180deg,rgba(5,7,13,.3) 0%,rgba(5,7,13,.55) 45%,rgba(5,7,13,.96) 86%,var(--ink) 100%)}
+#v-home section.s{padding-block:64px;border-bottom:0}
+#v-home #coach{background:var(--band)}
+#v-home .name{border-bottom:0}
+.coach .nm{font-size:1.75rem}
+.coach .quote{font-size:1.2rem;font-weight:700;color:var(--white);margin-top:-6px}
+.door{background:#0f1a3a;border-color:transparent}
+.skills li,.inc li{background:#12224d;border-color:transparent}
+@media (min-width:1040px){
+  #v-home section.s{padding-block:96px}
+  .coach .nm{font-size:2.5rem}
+  .coach .quote{font-size:1.3rem}
+}
 </style>
 
 <nav class="nav"><div class="in">
@@ -368,12 +384,12 @@ legend{padding:0;margin-bottom:8px}
       <img src="coach-waist.jpg" alt="이지호 헤드 코치">
       <div class="t">
         <div class="nm"><small>HEAD COACH · JIHO LEE</small>이지호 헤드 코치</div>
+        <p class="quote">타 본 사람만 아는 디테일까지 잡아냅니다.</p>
         <ul class="big3">
           <li>전 BMX 프리스타일 국가대표<small>대한체육회</small></li>
           <li>아시아 선수권 대회 동메달<small>BMX 프리스타일 · 국내 최초</small></li>
           <li>하계 BMX 청소년 국가대표 코치<small>2023</small></li>
         </ul>
-        <p class="quote">타 본 사람만 아는 디테일까지 잡아냅니다.</p>
         <details id="d-career">
           <summary>경력 전체 보기</summary>
           <ul class="full">
@@ -614,7 +630,7 @@ legend{padding:0;margin-bottom:8px}
   <div class="vh"><div class="in">
     <nav class="crumb" aria-label="현재 위치"><a href="#home">홈</a><i>/</i><b>온라인 코칭</b></nav>
     <span class="eyebrow">ONLINE COACHING</span>
-    <h2>연습 영상을 보내면, <span class="nb">보낸 당일</span> 고칠 점을 알려 드립니다</h2>
+    <h2>연습 영상을 보내면,<br class="pc"> <span class="nb">보낸 당일</span> 고칠 점을 알려 드립니다</h2>
     <p class="assign">카카오톡이나 문자로 영상을 보내면 헤드 코치가 직접 분석합니다. <b>원하시는 종목을 골라 주십시오.</b></p>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="on-mtb"><b>MTB</b><small>기본기부터 점프까지</small></button>
